@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>eros</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <template id="logo">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#ece8df"/>
+      <circle cx="7.6" cy="25" r="1.5" fill="#141414" opacity=".45"/>
+      <circle cx="7.4" cy="19.6" r="1.2" fill="#141414" opacity=".45"/>
+      <circle cx="12.6" cy="26.2" r="1.2" fill="#141414" opacity=".45"/>
+      <path d="M11.5 21.5 16.5 16.5 19 19 24.5 12" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20.2 11.4h4.6V16" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </template>
+
+  <div class="boot" id="boot">laden…</div>
+
+  <!-- ===== Inlogpagina (openbaar) ===== -->
+  <main class="login" id="login" hidden>
+    <section class="login-intro">
+      <div class="brand"><span class="logo-slot"></span><span class="brand-word">eros</span></div>
+      <div>
+        <h2>van chaos naar vooruitgang.</h2>
+        <p>eros bouwt software die transportbedrijven helpt slimmer te werken: minder kosten, minder handwerk en betere beslissingen. we zitten in de bouwfase.</p>
+      </div>
+      <div class="login-meta"><span>© 2026 eros</span><span>nederland</span></div>
+    </section>
+    <section class="login-panel">
+      <form class="login-card" id="login-form" autocomplete="on">
+        <h3>inloggen</h3>
+        <label>e-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>wachtwoord<input type="password" name="wachtwoord" autocomplete="current-password" required></label>
+        <button type="submit">inloggen</button>
+        <p class="login-fout" id="login-fout" role="alert"></p>
+        <p class="login-klein">alleen voor genodigden.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Dashboard (alleen na inloggen) ===== -->
+  <div class="pf" id="app" hidden>
+    <header class="hero">
+      <div class="topbar">
+        <h1 class="brand" aria-label="eros"><span class="logo-slot"></span><span class="brand-word">eros</span></h1>
+        <div class="topbar-rechts">
+          <span class="eyebrow" id="wie"></span>
+          <button type="button" class="ghost" id="uitloggen">uitloggen</button>
+        </div>
+      </div>
+      <p class="sub" data-draw="projectregel" data-source="projecten"></p>
+    </header>
+    <p class="unsaved" id="unsaved" hidden>Niet opgeslagen. Controleer je verbinding en probeer het opnieuw.</p>
+    <nav class="tabs" role="tablist" id="tabs" aria-label="Navigatie">
+      <button type="button" role="tab" data-tab="dashboard">Overzicht</button>
+      <button type="button" role="tab" data-tab="taken">Taken</button>
+      <button type="button" role="tab" data-tab="poorten">Poorten</button>
+      <button type="button" role="tab" data-tab="kpis">KPI's</button>
+      <button type="button" role="tab" data-tab="risicos">Risico's</button>
+      <button type="button" role="tab" data-tab="besluiten">Besluiten</button>
+    </nav>
+    <section id="project">
+      <div class="tabpane" id="tab-dashboard">
+        <div class="card" id="voortgang" data-draw="voortgang" data-source="samenvatting" style="min-height:120px"></div>
+        <p class="lead" data-draw="p-zin" data-source="samenvatting">—</p>
+        <h2>Projecten</h2>
+        <div class="projgrid" id="project-kaarten" data-draw="project-kaarten" data-source="projecten projectvoortgang" style="min-height:180px"></div>
+        <div class="twocol">
+          <div id="aandacht">
+            <h2>Aandacht nodig</h2>
+            <div data-draw="aandacht-lijst" data-source="taken projecten"></div>
+          </div>
+          <div id="werkstromen">
+            <h2>Voortgang per werkstroom</h2>
+            <div data-draw="ws-balken" data-source="werkstroomvoortgang projecten" style="min-height:80px"></div>
+          </div>
+        </div>
+        <h2>Kerncijfers</h2>
+        <div id="kpi-tegels" data-draw="kpi-tegels" data-source="kpis projecten" style="min-height:96px"></div>
+        <h2>Poorten op volgorde van datum</h2>
+        <div class="grid" id="poort-kaarten" data-draw="poort-kaarten" data-source="poorten poortvoortgang projecten" style="min-height:120px"></div>
+        <h2>Open risico's met hoge impact</h2>
+        <div id="risico-top" data-draw="risico-top" data-source="risicos projecten"></div>
+      </div>
+
+      <div class="tabpane" id="tab-taken" hidden>
+        <div class="filters">
+          <select class="dash-select" id="f-project" aria-label="Filter op project" data-draw="filter-project"></select>
+          <select class="dash-select" id="f-ws" aria-label="Filter op werkstroom" data-draw="filter-ws"></select>
+          <select class="dash-select" id="f-poort" aria-label="Filter op poort" data-draw="filter-poort"></select>
+          <select class="dash-select" id="f-status" aria-label="Filter op status" data-draw="filter-status"></select>
+          <button type="button" class="ghost" id="f-wis">Filters wissen</button>
+        </div>
+        <p class="muted" data-draw="filter-chip"></p>
+        <div class="tablewrap">
+          <table id="takentabel">
+            <thead><tr><th>Taak</th><th>Project</th><th>Werkstroom</th><th>Eigenaar</th><th>Deadline</th><th>Poort</th><th>Status</th></tr></thead>
+            <tbody data-draw="taken-rijen"></tbody>
+          </table>
+        </div>
+        <form id="taak-form" aria-label="Taak toevoegen">
+          <label class="wide">Nieuwe taak<input type="text" name="taak" required maxlength="160"></label>
+          <label>Project<select class="dash-select" name="project" data-draw="pk-taak"></select></label>
+          <label>Werkstroom<input type="text" name="werkstroom" list="ws-lijst" required maxlength="60"></label>
+          <datalist id="ws-lijst" data-draw="ws-lijst"></datalist>
+          <label>Eigenaar<input type="text" name="eigenaar" value="Max" maxlength="60"></label>
+          <label>Deadline<input type="date" name="deadline" min="2026-01-01" max="2035-12-31" required></label>
+          <label>Poort<select class="dash-select" name="poort" data-draw="poort-keuze"></select></label>
+          <button type="submit" class="primary">Taak toevoegen</button>
+        </form>
+      </div>
+
+      <div class="tabpane" id="tab-poorten" hidden>
+        <p class="empty" data-draw="poorten-leeg"></p>
+        <div class="tablewrap">
+          <table id="poortentabel">
+            <thead><tr><th>Nr</th><th>Poort</th><th>Project</th><th>Deadline</th><th>Criterium</th><th>Taken klaar</th><th>Status</th></tr></thead>
+            <tbody data-draw="poort-rijen"></tbody>
+          </table>
+        </div>
+        <form id="poort-form" aria-label="Poort toevoegen">
+          <label>Naam<input type="text" name="naam" required maxlength="60"></label>
+          <label>Project<select class="dash-select" name="project" data-draw="pk-poort"></select></label>
+          <label>Deadline<input type="date" name="deadline" min="2026-01-01" max="2035-12-31" required></label>
+          <label class="wide">Criterium om door te gaan<input type="text" name="criterium" required maxlength="200"></label>
+          <button type="submit" class="primary">Poort toevoegen</button>
+        </form>
+      </div>
+
+      <div class="tabpane" id="tab-kpis" hidden>
+        <p class="empty" data-draw="kpis-leeg"></p>
+        <div class="tablewrap">
+          <table id="kpitabel">
+            <thead><tr><th>KPI</th><th>Project</th><th>Huidig</th><th>Doel</th><th>Eenheid</th><th>Voortgang</th></tr></thead>
+            <tbody data-draw="kpi-rijen"></tbody>
+          </table>
+        </div>
+        <form id="kpi-form" aria-label="KPI bijwerken">
+          <label>KPI<select class="dash-select" name="kpi" data-draw="kpi-keuze"></select></label>
+          <label>Nieuwe stand<input type="number" name="waarde" step="any" required></label>
+          <button type="submit" class="primary">Stand bijwerken</button>
+        </form>
+        <form id="kpi-nieuw-form" aria-label="KPI toevoegen">
+          <label class="wide">Nieuwe KPI<input type="text" name="kpi" required maxlength="80"></label>
+          <label>Project<select class="dash-select" name="project" data-draw="pk-kpi"></select></label>
+          <label>Doel<input type="number" name="doel" step="any" required></label>
+          <label>Eenheid<input type="text" name="eenheid" maxlength="30" placeholder="euro, trucks, %"></label>
+          <button type="submit" class="primary">KPI toevoegen</button>
+        </form>
+        <h2>Historie van updates</h2>
+        <div class="tablewrap">
+          <table id="historietabel">
+            <thead><tr><th>Datum</th><th>KPI</th><th>Waarde</th></tr></thead>
+            <tbody data-draw="historie-rijen"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-risicos" hidden>
+        <div class="tablewrap">
+          <table id="risicotabel">
+            <thead><tr><th>Risico</th><th>Project</th><th>Kans</th><th>Impact</th><th>Maatregel</th><th>Status</th></tr></thead>
+            <tbody data-draw="risico-rijen"></tbody>
+          </table>
+        </div>
+        <form id="risico-form" aria-label="Risico toevoegen">
+          <label class="wide">Nieuw risico<input type="text" name="risico" required maxlength="160"></label>
+          <label>Project<select class="dash-select" name="project" data-draw="pk-risico"></select></label>
+          <label>Kans<select class="dash-select" name="kans"><option>Laag</option><option selected>Middel</option><option>Hoog</option></select></label>
+          <label>Impact<select class="dash-select" name="impact"><option>Laag</option><option selected>Middel</option><option>Hoog</option></select></label>
+          <label class="wide">Maatregel<input type="text" name="maatregel" maxlength="200"></label>
+          <button type="submit" class="primary">Risico toevoegen</button>
+        </form>
+      </div>
+
+      <div class="tabpane" id="tab-besluiten" hidden>
+        <div class="tablewrap">
+          <table id="besluittabel">
+            <thead><tr><th>Datum</th><th>Besluit</th><th>Project</th><th>Wie</th></tr></thead>
+            <tbody data-draw="besluit-rijen"></tbody>
+          </table>
+        </div>
+        <form id="besluit-form" aria-label="Besluit vastleggen">
+          <label>Datum<input type="date" name="datum" min="2026-01-01" max="2035-12-31" required></label>
+          <label class="wide">Besluit<input type="text" name="besluit" required maxlength="240"></label>
+          <label>Project<select class="dash-select" name="project" data-draw="pk-besluit"></select></label>
+          <label>Wie<input type="text" name="wie" value="Max" maxlength="80"></label>
+          <button type="submit" class="primary">Besluit vastleggen</button>
+        </form>
+      </div>
+    </section>
+    <footer class="foot">
+      <span class="big-foot">eros</span>
+      <span class="eyebrow">werktitel · © 2026</span>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/runtime.js"></script>
+</body>
+</html>
