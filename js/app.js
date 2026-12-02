@@ -143,13 +143,13 @@ dash.draw('voortgang', (el) => {
   if (!s) return;
   const n = (v) => kp.el('span', '', kp.fmtNum(v));
   const head = kp.el('div', 'spread');
-  const left = kp.el('div'); left.append(kp.el('div', 'muted', 'algemene voortgang'));
+  const left = kp.el('div'); left.append(kp.el('div', 'muted', 'ero'));
   const big = kp.el('div', 'big'); big.append(n(s.pct), '%'); left.append(big);
   const right = kp.el('div', 'muted'); right.style.textAlign = 'right';
   right.append(n(s.klaar), ' van ', n(s.totaal), ' taken klaar', kp.el('br'), n(s.poortenGehaald), ' van ', n(s.poortenTotaal), ' poorten gehaald');
   head.append(left, right);
   const bar = kp.el('div', 'bar'); bar.style.display = 'flex';
-  bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `${s.pct}% van de taken klaar, ${s.pctBezig}% bezig`);
+  bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `ero ${s.pct}%: ${s.pct}% van de taken klaar, ${s.pctBezig}% bezig`);
   const klaar = kp.el('span'); klaar.style.width = `${s.pct}%`; klaar.style.background = 'var(--color-ok)';
   const bezig = kp.el('span'); bezig.style.width = `${s.pctBezig}%`; bezig.style.background = 'var(--color-warn)';
   bar.append(klaar, bezig);

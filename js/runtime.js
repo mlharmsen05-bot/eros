@@ -2,7 +2,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const TABELLEN = ['projecten', 'poorten', 'taken', 'kpis', 'kpihistorie', 'risicos', 'besluiten'];
-const SYSTEEM = ['aangemaakt', 'bijgewerkt'];
+const SYSTEEM = ['aangemaakt', 'bijgewerkt', 'klaar_op'];
 const cfg = window.EROS_CONFIG || {};
 const lokaal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const demo = lokaal && new URLSearchParams(location.search).has('demo');
