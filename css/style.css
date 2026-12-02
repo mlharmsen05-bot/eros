@@ -163,3 +163,9 @@ button, input, select { font-family: inherit; }
 /* Voet */
 .pf .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 40px; margin-top: auto; border-top: 1px solid rgba(236, 232, 223, .08); }
 .pf .foot .big-foot { font-size: 24px; font-weight: 700; letter-spacing: -.06em; }
+
+/* Als app op de iPhone: ruimte voor de notch en de onderbalk */
+.pf { padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+.login-intro { padding-top: max(36px, env(safe-area-inset-top)); }
+.login-panel { padding-bottom: max(36px, env(safe-area-inset-bottom)); }
+.pf .tabs { top: max(12px, env(safe-area-inset-top)); }
