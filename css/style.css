@@ -254,11 +254,16 @@ button, input, select { font-family: inherit; }
   .pf .doc-voorblad { min-height: 250mm; background: #141414 !important; color: #ece8df !important; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf .doc-voorblad * { color: #ece8df !important; }
   .pf .doc-voorblad .eyebrow, .pf .doc-voorblad .doc-kpi-label, .pf .doc-voorblad .doc-kpi-sub, .pf .doc-voorblad .doc-voorblad-voet span { color: rgba(236,232,223,.6) !important; }
+  .pf .doc-voorblad .doc-kpi { background: rgba(236,232,223,.08) !important; }
   .pf .doc-toc { break-after: page; background: none; }
   .pf .doc-h1 { break-before: page; border-top: 0; margin-top: 0; }
   .pf .doc-grafiek, .pf .doc-kpis, .pf table, .pf .doc-noot { break-inside: avoid; }
   .pf .doc-grafiek, .pf .doc-toc, .pf .doc-noot, .pf .doc-kpi, .pf .tablewrap, .pf .doc-wijzigingen { background: #f4f2ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf .doc-staaf, .pf .doc-seg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf tbody tr:nth-child(even) td { background: #f7f6f3 !important; }
+  .pf .doc-lijf .doc-kpi-waarde { color: #141414 !important; }
+  .pf .doc-legenda i, .pf .doc-staaf-baan, .pf .doc-wijzigingen, .pf .doc-noot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pf .doc-h2, .pf .doc-h3 { break-after: avoid; }
+  .pf .doc-p, .pf .doc-lijst li { orphans: 3; widows: 3; }
   .pf th { border-bottom: 1px solid #ccc; }
 }
