@@ -75,6 +75,7 @@
       <button type="button" role="tab" data-tab="kpis">KPI's</button>
       <button type="button" role="tab" data-tab="risicos">Risico's</button>
       <button type="button" role="tab" data-tab="besluiten">Besluiten</button>
+      <button type="button" role="tab" data-tab="document">Document</button>
     </nav>
     <section id="project">
       <div class="tabpane" id="tab-dashboard">
@@ -205,6 +206,10 @@
           <button type="submit" class="primary">Besluit vastleggen</button>
         </form>
       </div>
+
+      <div class="tabpane" id="tab-document" hidden>
+        <div id="doc-root"></div>
+      </div>
     </section>
     <footer class="foot">
       <span class="big-foot">eros</span>
@@ -214,5 +219,6 @@
 
   <script src="js/config.js"></script>
   <script type="module" src="js/runtime.js"></script>
+  <script type="module" src="js/document.js"></script>
 </body>
 </html>
