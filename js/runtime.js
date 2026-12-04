@@ -69,6 +69,7 @@ const db = {
   collection: (pad) => ({ add: (obj) => { const { tabel } = tabelUitPad(`${pad}/x`); return schrijf(tabel, { ...obj, id: nieuwId() }); } })
 };
 window.claude = { use: async () => db };
+window.erosSupabase = () => sb;
 
 /* ---------- Schermen ---------- */
 document.querySelectorAll('.logo-slot').forEach((slot) => slot.replaceWith($('logo').content.cloneNode(true)));

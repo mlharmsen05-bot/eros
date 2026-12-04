@@ -169,3 +169,96 @@ button, input, select { font-family: inherit; }
 .login-intro { padding-top: max(36px, env(safe-area-inset-top)); }
 .login-panel { padding-bottom: max(36px, env(safe-area-inset-bottom)); }
 .pf .tabs { top: max(12px, env(safe-area-inset-top)); }
+
+/* ===== Document (Totaaloverzicht) ===== */
+.pf .doc-actiebalk { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.pf .doc-melding { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-right: auto; padding: 12px 16px; border-radius: 8px; background: color-mix(in srgb, var(--color-warn) 12%, transparent); box-shadow: inset 3px 0 0 var(--color-warn); font-size: 15px; font-weight: 500; letter-spacing: -.015em; }
+.pf .doc-knop { text-decoration: none; display: inline-block; }
+.pf .doc { display: flex; flex-direction: column; gap: 56px; max-width: 900px; margin: 0 auto; width: 100%; }
+.pf .doc-voorblad { min-height: min(86vh, 860px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(28px, 5vw, 56px); border-radius: 8px; background: radial-gradient(70% 60% at 100% 0%, rgba(98, 100, 170, .22) 0%, rgba(98, 100, 170, 0) 70%), rgba(236, 232, 223, .045); }
+.pf .doc-merk { font-size: 26px; }
+.pf .doc-voorblad-midden .eyebrow { margin-bottom: 18px; }
+.pf .doc-titel { font-size: clamp(52px, 9vw, 104px); font-weight: 700; letter-spacing: -.07em; line-height: .9; margin: 0; text-transform: lowercase; }
+.pf .doc-ondertitel { font-size: 21px; font-weight: 500; letter-spacing: -.03em; line-height: 1.35; color: rgba(236, 232, 223, .62); max-width: 44ch; margin: 22px 0 0; }
+.pf .doc-voorblad-voet { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: var(--color-fg-muted); text-transform: lowercase; }
+.pf .doc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.pf .doc-kpi { background: rgba(236, 232, 223, .05); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.pf .doc-kpi-label { font-size: 13px; font-weight: 500; color: var(--color-fg-muted); letter-spacing: -.01em; }
+.pf .doc-kpi-waarde { font-size: 34px; font-weight: 600; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pf .doc-kpi-sub { font-size: 13px; color: var(--color-fg-muted); line-height: 1.35; }
+.pf .doc-toc { padding: 28px; border-radius: 8px; background: rgba(236, 232, 223, .03); }
+.pf .doc-toc-kop { margin-bottom: 16px; }
+.pf .doc-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 280px; column-gap: 40px; }
+.pf .doc-toc li { break-inside: avoid; }
+.pf .doc-toc a { display: flex; gap: 14px; padding: 9px 0; color: var(--color-fg); text-decoration: none; font-size: 17px; font-weight: 500; letter-spacing: -.02em; border-bottom: 1px solid rgba(236, 232, 223, .07); }
+.pf .doc-toc a:hover { color: #fff; }
+.pf .doc-toc .doc-toc-n2 a { font-size: 15px; font-weight: 400; color: rgba(236, 232, 223, .7); padding-left: 28px; }
+.pf .doc-toc-nr { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; min-width: 2.2em; }
+.pf .doc-wijzigingen { padding: 20px 24px; border-radius: 8px; background: color-mix(in srgb, var(--color-ok) 8%, transparent); box-shadow: inset 3px 0 0 var(--color-ok); }
+.pf .doc-lijf { display: flex; flex-direction: column; gap: 18px; }
+.pf .doc-h { display: flex; gap: 16px; align-items: baseline; margin: 0; scroll-margin-top: 90px; text-transform: none; }
+.pf .doc-h1 { font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -.06em; line-height: 1; margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(236, 232, 223, .1); }
+.pf .doc-h2 { font-size: 24px; font-weight: 600; letter-spacing: -.04em; margin-top: 28px; }
+.pf .doc-h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-top: 12px; }
+.pf .doc-nr { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+.pf .doc-p { font-size: 16.5px; line-height: 1.6; letter-spacing: -.01em; color: rgba(236, 232, 223, .86); margin: 0; max-width: 72ch; }
+.pf .doc-noot { font-size: 15px; line-height: 1.55; color: rgba(236, 232, 223, .75); padding: 14px 18px; border-radius: 8px; background: rgba(236, 232, 223, .04); box-shadow: inset 3px 0 0 rgba(98, 100, 170, .8); }
+.pf .doc-lijst { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; color: rgba(236, 232, 223, .86); max-width: 74ch; }
+.pf .doc-lijst .doc-lijst { margin-top: 8px; font-size: 15px; }
+.pf .doc code { font-size: .9em; background: rgba(236, 232, 223, .08); padding: 1px 6px; border-radius: 4px; }
+.pf .doc-lijn { border: 0; border-top: 1px solid rgba(236, 232, 223, .1); margin: 8px 0; }
+.pf .doc-tabel { display: flex; flex-direction: column; gap: 10px; }
+.pf .doc-tabel-balk { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.pf .doc-tabel td { font-size: 14.5px; line-height: 1.45; }
+.pf .doc-sorteer { cursor: pointer; user-select: none; }
+.pf .doc-sorteer:hover { color: var(--color-fg); }
+.pf .doc-pijl { color: var(--color-fg); }
+.pf .doc-grafiek { margin: 6px 0; padding: 22px 24px; border-radius: 8px; background: rgba(236, 232, 223, .03); display: flex; flex-direction: column; gap: 14px; }
+.pf .doc-grafiek-titel { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+.pf .doc-grafiek-sub, .pf .doc-grafiek-bron { font-size: 13px; color: var(--color-fg-muted); margin-top: -8px; }
+.pf .doc-grafiek-bron { margin-top: 0; }
+.pf .doc-legenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; color: rgba(236, 232, 223, .75); }
+.pf .doc-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+.pf .doc-staven { display: flex; flex-direction: column; gap: 12px; }
+.pf .doc-staaf-groep { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; gap: 14px; align-items: center; }
+.pf .doc-staaf-label { font-size: 14px; font-weight: 500; letter-spacing: -.01em; color: rgba(236, 232, 223, .82); }
+.pf .doc-staaf-banen { display: flex; flex-direction: column; gap: 3px; }
+.pf .doc-staaf-rij { display: grid; grid-template-columns: 1fr 96px; gap: 10px; align-items: center; }
+.pf .doc-gestapeld { grid-template-columns: minmax(110px, 200px) 1fr 96px; gap: 14px; }
+.pf .doc-staaf-baan { height: 16px; display: flex; align-items: center; }
+.pf .doc-staaf { display: block; height: 14px; border-radius: 0 4px 4px 0; transition: opacity .15s; }
+.pf .doc-stapel { gap: 2px; }
+.pf .doc-seg { display: block; height: 14px; }
+.pf .doc-seg:first-child { border-radius: 0; }
+.pf .doc-seg:last-child { border-radius: 0 4px 4px 0; }
+.pf .doc-staaf:hover, .pf .doc-seg:hover { opacity: .8; }
+.pf .doc-staaf-waarde { font-size: 13.5px; font-variant-numeric: tabular-nums; color: rgba(236, 232, 223, .82); white-space: nowrap; }
+.pf .doc-data summary { font-size: 13px; color: var(--color-fg-muted); cursor: pointer; }
+.pf .doc-data table { margin-top: 10px; font-size: 13.5px; }
+.pf .doc-sleutel { width: 100%; min-height: 110px; background: rgba(236, 232, 223, .06); color: var(--color-fg); border: 1px solid rgba(236, 232, 223, .1); border-radius: 8px; padding: 12px; font-size: 12px; font-family: ui-monospace, monospace; }
+.doc-tip { position: fixed; z-index: 50; pointer-events: none; background: #232323; color: #ece8df; border-radius: 8px; padding: 8px 12px; font: 500 13px/1.4 var(--font); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); max-width: 260px; }
+@media (max-width: 640px) {
+  .pf .doc-staaf-groep, .pf .doc-gestapeld { grid-template-columns: 1fr; gap: 6px; }
+  .pf .doc-gestapeld { grid-template-columns: 1fr 80px; }
+  .pf .doc-gestapeld .doc-staaf-label { grid-column: 1 / -1; }
+}
+
+/* Afdrukken / PDF: alleen het document, op licht papier */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  html, body { background: #fff !important; color: #141414; }
+  .pf { padding: 0 !important; max-width: none; gap: 0; }
+  .pf .hero, .pf .tabs, .pf .foot, .pf .doc-actiebalk, .pf .doc-tabel-balk, .pf .doc-data, .pf #unsaved { display: none !important; }
+  .pf, .pf .doc-p, .pf .doc-lijst, .pf .doc-staaf-label, .pf .doc-staaf-waarde, .pf td, .pf .doc-toc a, .pf .doc-legenda { color: #141414 !important; }
+  .pf th, .pf .doc-nr, .pf .doc-toc-nr, .pf .eyebrow, .pf .doc-kpi-label, .pf .doc-kpi-sub, .pf .doc-voorblad-voet, .pf .doc-grafiek-bron, .pf .doc-ondertitel { color: #555 !important; }
+  .pf .doc-voorblad { min-height: 250mm; background: #141414 !important; color: #ece8df !important; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pf .doc-voorblad * { color: #ece8df !important; }
+  .pf .doc-voorblad .eyebrow, .pf .doc-voorblad .doc-kpi-label, .pf .doc-voorblad .doc-kpi-sub, .pf .doc-voorblad .doc-voorblad-voet span { color: rgba(236,232,223,.6) !important; }
+  .pf .doc-toc { break-after: page; background: none; }
+  .pf .doc-h1 { break-before: page; border-top: 0; margin-top: 0; }
+  .pf .doc-grafiek, .pf .doc-kpis, .pf table, .pf .doc-noot { break-inside: avoid; }
+  .pf .doc-grafiek, .pf .doc-toc, .pf .doc-noot, .pf .doc-kpi, .pf .tablewrap, .pf .doc-wijzigingen { background: #f4f2ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pf .doc-staaf, .pf .doc-seg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pf tbody tr:nth-child(even) td { background: #f7f6f3 !important; }
+  .pf th { border-bottom: 1px solid #ccc; }
+}

@@ -34,7 +34,7 @@ const vandaagStr = () => kp.vandaag();
 
 /* ---------- Navigatie ---------- */
 kp.s = { tab: 'dashboard', f: { ws: '', status: '', poort: '', project: '' } };
-kp.TABS = ['dashboard', 'taken', 'poorten', 'kpis', 'risicos', 'besluiten'];
+kp.TABS = ['dashboard', 'taken', 'poorten', 'kpis', 'risicos', 'besluiten', 'document'];
 kp.go = (patch) => {
   if (patch.tab && patch.tab !== 'taken' && !patch.f) kp.s.f = { ws: '', status: '', poort: '', project: '' };
   if (patch.tab && patch.f && !('project' in patch.f)) patch.f.project = '';
@@ -43,6 +43,7 @@ kp.go = (patch) => {
   document.querySelectorAll('.tabpane').forEach((e) => { e.hidden = e.id !== `tab-${kp.s.tab}`; });
   document.querySelectorAll('#tabs button').forEach((b) => { const on = b.dataset.tab === kp.s.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   dash.setLink(kp.s.tab === 'dashboard' ? 'overzicht' : kp.s.tab);
+  if (kp.s.tab === 'document' && window.erosDocument) window.erosDocument.open();
   ['filter-project', 'filter-ws', 'filter-poort', 'filter-status', 'filter-chip', 'taken-rijen', 'pk-taak', 'pk-poort', 'pk-kpi', 'pk-risico', 'pk-besluit'].forEach((n) => dash.draw(n));
   if (patch.tab && kp.gestart) {
     const s = document.getElementById('project');
