@@ -261,7 +261,11 @@ button, input, select { font-family: inherit; }
   .pf .doc-grafiek, .pf .doc-toc, .pf .doc-noot, .pf .doc-kpi, .pf .tablewrap, .pf .doc-wijzigingen { background: #f4f2ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf .doc-staaf, .pf .doc-seg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf tbody tr:nth-child(even) td { background: #f7f6f3 !important; }
-  .pf .doc-lijf .doc-kpi-waarde { color: #141414 !important; }
+  /* Alle tekst buiten het voorblad donker op papier; vet en schuin erven mee */
+  .pf .doc-lijf *, .pf .doc-toc *, .pf .doc-wijzigingen * { color: #141414 !important; }
+  .pf .doc-lijf th, .pf .doc-lijf .doc-nr, .pf .doc-toc .doc-toc-nr, .pf .doc-lijf .doc-kpi-label, .pf .doc-lijf .doc-kpi-sub, .pf .doc-lijf .doc-grafiek-sub, .pf .doc-lijf .doc-grafiek-bron { color: #666 !important; }
+  .pf .doc-noot { box-shadow: inset 3px 0 0 #6264aa !important; }
+  .pf .doc-lijf code { background: #ebe8e1 !important; }
   .pf .doc-legenda i, .pf .doc-staaf-baan, .pf .doc-wijzigingen, .pf .doc-noot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pf .doc-h2, .pf .doc-h3 { break-after: avoid; }
   .pf .doc-p, .pf .doc-lijst li { orphans: 3; widows: 3; }
